@@ -31,14 +31,26 @@
   function step(){
     if(!running) return;
     
-    // Use client-side A* to find path to food
-    const blocked = new Set(snake.map(s => s[0]+','+s[1]));
-    path = window.findPath(snake[0], food, blocked, cols, rows);
-    
-    // If we have a path and it's long enough, use its second point to set direction
-    if(path && path.length > 1){
-      const next = path[1];  // Second point in path (first is current position)
-      dir = [next[0]-snake[0][0], next[1]-snake[0][1]];
+    if(aiControlled){
+      // Use client-side A* to find path to food
+      const blocked = new Set(snake.map(s => s[0]+','+s[1]));
+      path = window.findPath(snake[0], food, blocked, cols, rows);
+      
+      // If we have a path and it's long enough, use its second point to set direction
+      if(path && path.length > 1){
+        const next = path[1];  // Second point in path (first is current position)
+        dir = [next[0]-snake[0][0], next[1]-snake[0][1]];
+      }
+    } else {
+      // User control mode - apply user's direction if it won't cause immediate collision
+      const nx = snake[0][0] + userDir[0], ny = snake[0][1] + userDir[1];
+      const wouldCollide = nx < 0 || ny < 0 || nx >= cols || ny >= rows || 
+                          snake.some(s => s[0] === nx && s[1] === ny);
+      if(!wouldCollide){
+        dir = userDir;
+      }
+      // Clear path in user mode
+      path = null;
     }
 
     const nx=snake[0][0]+dir[0], ny=snake[0][1]+dir[1];
@@ -77,8 +89,28 @@
     const v=document.cookie.match('(^|;) ?'+name+'=([^;]*)(;|$)'); return v?v[2]:null;
   }
 
+  // Game controls
+  let aiControlled = true;
+  let userDir = [1,0];  // User's chosen direction
+
   document.getElementById('start').addEventListener('click', ()=>{ if(!running){ reset(); running=true; } });
   document.getElementById('showPath').addEventListener('change', (e)=>{ showPath=e.target.checked; });
+  document.getElementById('aiToggle').addEventListener('change', (e)=>{ 
+    aiControlled = e.target.checked;
+    document.getElementById('controls').style.display = aiControlled ? 'none' : 'block';
+  });
+
+  // Keyboard controls for user mode
+  document.addEventListener('keydown', (e) => {
+    if(!aiControlled){
+      switch(e.key){
+        case 'ArrowLeft':  if(dir[0] !== 1)  userDir = [-1,0]; break;
+        case 'ArrowRight': if(dir[0] !== -1) userDir = [1,0];  break;
+        case 'ArrowUp':    if(dir[1] !== 1)  userDir = [0,-1]; break;
+        case 'ArrowDown':  if(dir[1] !== -1) userDir = [0,1];  break;
+      }
+    }
+  });
 
   // load highscores
   function loadHighscores(){

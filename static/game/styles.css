@@ -2,3 +2,49 @@ body{font-family: Arial, sans-serif;background:#f7f7f7;color:#222}
 .container{width:480px;margin:30px auto;padding:20px;background:#fff;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
 canvas{background:#000;display:block;margin:10px 0;border:1px solid #444}
 .controls{margin:8px 0}
+
+.game-options {
+  margin: 15px 0;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.mode-select {
+  margin-bottom: 10px;
+}
+
+.mode-select label {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.instructions {
+  background: #fff;
+  padding: 15px;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
+.instructions h3 {
+  margin: 0 0 10px 0;
+  color: #495057;
+}
+
+.instructions ul {
+  padding-left: 20px;
+  margin: 5px 0;
+}
+
+.instructions li {
+  margin: 5px 0;
+  color: #495057;
+}
+
+#score {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin: 10px 0;
+  color: #28a745;
+}
