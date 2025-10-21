@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>AI Snake</title>
+    <link rel="stylesheet" href="/static/game/styles.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>AI Snake</h1>
+      <div id="auth">
+        {% if user.is_authenticated %}
+          Logged in as {{ user.username }} |
+          <form id="logout-form" action="/accounts/logout/" method="post" style="display:inline">{% csrf_token %}
+            <button type="submit">Logout</button>
+          </form>
+        {% else %}
+          <a href="/accounts/login/">Login</a> | <a href="/accounts/signup/">Sign up</a>
+        {% endif %}
+      </div>
+      <canvas id="game" width="400" height="400"></canvas>
+      <div class="controls">
+        <button id="start">Start</button>
+        <label><input type="checkbox" id="showPath" checked> Show path</label>
+      </div>
+      <div id="score">Score: 0</div>
+      <h2>Highscores</h2>
+      <ol id="highscores"></ol>
+    </div>
+    <script src="/static/game/astar.js"></script>
+    <script src="/static/game/game.js"></script>
+  </body>
+</html>

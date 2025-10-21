@@ -1,0 +1,4 @@
+body{font-family: Arial, sans-serif;background:#f7f7f7;color:#222}
+.container{width:480px;margin:30px auto;padding:20px;background:#fff;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+canvas{background:#000;display:block;margin:10px 0;border:1px solid #444}
+.controls{margin:8px 0}
