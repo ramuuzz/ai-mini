@@ -31,12 +31,12 @@
   function step(){
     if(!running) return;
     
+    // Always calculate optimal path for visualization
+    const blocked = new Set(snake.map(s => s[0]+','+s[1]));
+    path = window.findPath(snake[0], food, blocked, cols, rows);
+    
     if(aiControlled){
-      // Use client-side A* to find path to food
-      const blocked = new Set(snake.map(s => s[0]+','+s[1]));
-      path = window.findPath(snake[0], food, blocked, cols, rows);
-      
-      // If we have a path and it's long enough, use its second point to set direction
+      // AI mode: follow the calculated path
       if(path && path.length > 1){
         const next = path[1];  // Second point in path (first is current position)
         dir = [next[0]-snake[0][0], next[1]-snake[0][1]];
@@ -49,8 +49,7 @@
       if(!wouldCollide){
         dir = userDir;
       }
-      // Clear path in user mode
-      path = null;
+      // Path stays visible as a guide
     }
 
     const nx=snake[0][0]+dir[0], ny=snake[0][1]+dir[1];
@@ -69,7 +68,9 @@
     
     // Draw path if available
     if(showPath && path){ 
-      ctx.strokeStyle='yellow'; 
+      // Draw optimal path (more transparent in user mode)
+      ctx.strokeStyle = aiControlled ? 'yellow' : 'rgba(255, 255, 0, 0.4)';
+      ctx.lineWidth = aiControlled ? 1 : 2;
       ctx.beginPath(); 
       path.forEach((p,i)=>{ 
         const x=p[0]*size+size/2, y=p[1]*size+size/2; 
@@ -77,6 +78,13 @@
         else ctx.lineTo(x,y); 
       }); 
       ctx.stroke(); 
+      
+      // In user mode, highlight the next optimal position
+      if(!aiControlled && path.length > 1){
+        const next = path[1];
+        ctx.fillStyle = 'rgba(255, 255, 0, 0.2)';
+        ctx.fillRect(next[0]*size, next[1]*size, size, size);
+      }
     }
   }
 
