@@ -54,8 +54,19 @@ def next_move_api(request):
     except Exception:
         return JsonResponse({'error': 'invalid payload'}, status=400)
 
-    blocked = set([f"{s[0]},{s[1]}" for s in snake])
+    # Create blocked set from snake body
+    blocked = set([f"{s[0]},{s[1]}" for s in snake[1:]])  # Don't block head
     path = ai.find_path(snake[0], food, blocked, cols, rows)
+    
+    print(f"A* path request: head={snake[0]}, food={food}, found path: {path is not None}")
+    
     if path is None:
-        return JsonResponse({'path': None})
-    return JsonResponse({'path': path})
+        return JsonResponse({'path': None, 'next': None})
+        
+    # Get next step if path exists
+    next_pos = path[1] if len(path) > 1 else None
+    
+    return JsonResponse({
+        'path': path,
+        'next': next_pos
+    })

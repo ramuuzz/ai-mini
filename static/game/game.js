@@ -26,32 +26,46 @@
 
   function updateScore(){ document.getElementById('score').innerText='Score: '+score; }
 
+  let path = null;
+  
   function step(){
     if(!running) return;
-    // request path from server-side AI
-    try{
-      const resp = fetch('/api/next_move/', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({snake:snake, food:food, cols:cols, rows:rows})});
-      // handle asynchronously
-      resp.then(r=>r.json()).then(j=>{
-        const path = j.path;
-        if(path && path.length>1){
-          const next=path[1]; dir=[next[0]-snake[0][0], next[1]-snake[0][1]];
-        }
-      }).catch(e=>{
-        // fallback: keep previous dir
-        console.log('AI request failed', e);
-      });
-    }catch(e){ console.log('AI request error', e); }
+    
+    // Use client-side A* to find path to food
+    const blocked = new Set(snake.map(s => s[0]+','+s[1]));
+    path = window.findPath(snake[0], food, blocked, cols, rows);
+    
+    // If we have a path and it's long enough, use its second point to set direction
+    if(path && path.length > 1){
+      const next = path[1];  // Second point in path (first is current position)
+      dir = [next[0]-snake[0][0], next[1]-snake[0][1]];
+    }
+
     const nx=snake[0][0]+dir[0], ny=snake[0][1]+dir[1];
     // collision
     if(nx<0||ny<0||nx>=cols||ny>=rows || snake.some(s=>s[0]===nx && s[1]===ny)){
       running=false; submitScore(); alert('Game over. Score: '+score); return;
     }
     snake.unshift([nx,ny]);
-    if(nx===food[0] && ny===food[1]){ score+=10; placeFood(); updateScore(); }
+    if(nx===food[0] && ny===food[1]){ 
+      score+=10;
+      placeFood();
+      updateScore();
+    }
     else snake.pop();
     draw();
-    if(showPath && path){ ctx.strokeStyle='yellow'; ctx.beginPath(); path.forEach((p,i)=>{ const x=p[0]*size+size/2, y=p[1]*size+size/2; if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }); ctx.stroke(); }
+    
+    // Draw path if available
+    if(showPath && path){ 
+      ctx.strokeStyle='yellow'; 
+      ctx.beginPath(); 
+      path.forEach((p,i)=>{ 
+        const x=p[0]*size+size/2, y=p[1]*size+size/2; 
+        if(i===0) ctx.moveTo(x,y); 
+        else ctx.lineTo(x,y); 
+      }); 
+      ctx.stroke(); 
+    }
   }
 
   function submitScore(){
