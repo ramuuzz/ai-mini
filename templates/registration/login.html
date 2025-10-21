@@ -1,9 +1,60 @@
-{% extends "base.html" %}
-{% block content %}
-<h2>Login</h2>
-<form method="post">{% csrf_token %}
-  <label>Username: <input name="username"></label><br>
-  <label>Password: <input name="password" type="password"></label><br>
-  <button type="submit">Login</button>
-</form>
-{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - AI Snake Game</title>
+    <link rel="stylesheet" href="/static/game/styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+</head>
+<body>
+    <div class="container">
+        <h1>� AI Snake</h1>
+        
+        <div class="game-options">
+            <h3>�🔐 Login to Play</h3>
+            {% if form.errors %}
+            <div class="error-message">
+                <p>❌ Your username and password didn't match. Please try again.</p>
+            </div>
+            {% endif %}
+            
+            <div class="auth-section">
+                <form method="post" class="auth-form">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="username">
+                            👤 Username
+                        </label>
+                        <input type="text" id="username" name="username" 
+                               required autocomplete="username"
+                               placeholder="Enter your username">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">
+                            🔑 Password
+                        </label>
+                        <input type="password" id="password" name="password" 
+                               required autocomplete="current-password"
+                               placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="submit-button">Login to Play 🎮</button>
+                </form>
+            </div>
+            
+            <div class="instructions">
+                <h3>💡 New Here?</h3>
+                <ul>
+                    <li>Create an account to save your high scores</li>
+                    <li>Track your progress over time</li>
+                    <li>Compare with other players</li>
+                </ul>
+                <div class="auth-links">
+                    <a href="/accounts/signup/" class="action-link">Create Account ✨</a>
+                    <a href="/play/" class="action-link secondary">Back to Game 🎮</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

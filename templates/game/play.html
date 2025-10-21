@@ -1,55 +1,73 @@
 <!doctype html>
-<html>
-  <head>
+<html lang="en">
+<head>
     <meta charset="utf-8" />
-    <title>AI Snake</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Snake Game</title>
     <link rel="stylesheet" href="/static/game/styles.css">
-  </head>
-  <body>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+</head>
+<body>
     <div class="container">
-      <h1>AI Snake</h1>
-      <div id="auth">
-        {% if user.is_authenticated %}
-          Logged in as {{ user.username }} |
-          <form id="logout-form" action="/accounts/logout/" method="post" style="display:inline">{% csrf_token %}
-            <button type="submit">Logout</button>
-          </form>
-        {% else %}
-          <a href="/accounts/login/">Login</a> | <a href="/accounts/signup/">Sign up</a>
-        {% endif %}
-      </div>
-      <div class="game-options">
-        <div class="mode-select">
-          <label><input type="checkbox" id="aiToggle" checked> AI Controlled</label>
+        <h1>🐍 AI Snake</h1>
+        
+        <div id="auth">
+            {% if user.is_authenticated %}
+                <span>Welcome, {{ user.username }}!</span> |
+                <form id="logout-form" action="/accounts/logout/" method="post" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+            {% else %}
+                <a href="/accounts/login/">Login</a> | 
+                <a href="/accounts/signup/">Sign up</a>
+            {% endif %}
         </div>
-        <div id="controls" style="display:none" class="instructions">
-          <h3>Controls:</h3>
-          <ul>
-            <li>↑ Up Arrow: Move Up</li>
-            <li>↓ Down Arrow: Move Down</li>
-            <li>← Left Arrow: Move Left</li>
-            <li>→ Right Arrow: Move Right</li>
-          </ul>
-          <p>Tips: 
-            <ul>
-              <li>Can't turn 180° instantly</li>
-              <li>Avoid walls and your tail</li>
-              <li>Plan your path to food</li>
-            </ul>
-          </p>
+
+        <div class="game-options">
+            <div class="mode-select">
+                <label>
+                    <input type="checkbox" id="aiToggle" checked> 
+                    AI Controlled
+                </label>
+            </div>
+            
+            <div id="controls" style="display: none;" class="instructions">
+                <h3>🎮 Game Controls</h3>
+                <ul>
+                    <li>Press ↑ Up Arrow to move up</li>
+                    <li>Press ↓ Down Arrow to move down</li>
+                    <li>Press ← Left Arrow to move left</li>
+                    <li>Press → Right Arrow to move right</li>
+                </ul>
+                
+                <h3>💡 Pro Tips</h3>
+                <ul>
+                    <li>Watch the optimal path highlight</li>
+                    <li>Plan ahead to avoid dead ends</li>
+                    <li>Keep track of your tail length</li>
+                    <li>Use walls to your advantage</li>
+                </ul>
+            </div>
         </div>
-      </div>
-      
-      <canvas id="game" width="400" height="400"></canvas>
-      <div class="controls">
-        <button id="start">Start</button>
-        <label><input type="checkbox" id="showPath" checked> Show path</label>
-      </div>
-      <div id="score">Score: 0</div>
-      <h2>Highscores</h2>
-      <ol id="highscores"></ol>
+
+        <canvas id="game" width="400" height="400"></canvas>
+        
+        <div class="controls">
+            <button id="start">Start Game</button>
+            <label>
+                <input type="checkbox" id="showPath" checked> 
+                Show AI Path
+            </label>
+        </div>
+        
+        <div id="score">Score: 0</div>
+        
+        <h2>🏆 Highscores</h2>
+        <ol id="highscores"></ol>
     </div>
+
     <script src="/static/game/astar.js"></script>
     <script src="/static/game/game.js"></script>
-  </body>
+</body>
 </html>
